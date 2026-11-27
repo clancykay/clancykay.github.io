@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Understanding Wi-Fi Deauthentication and WPA2 Security — CK16 Experiments</title>
+    <meta name="description" content="A sanitised case study on Wi-Fi deauthentication behaviour, WPA2 handshake concepts and ethical lab boundaries, documented in an authorised isolated environment.">
+    <meta name="theme-color" content="#0B0B0C">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Understanding Wi-Fi Deauthentication and WPA2 Security — CK16 Experiments">
+    <meta property="og:description" content="A controlled, privacy-conscious study of wireless security concepts in an authorised isolated lab.">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script src="../assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="CK16 home">CK16</a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../about.html">About</a>
+          <a class="nav-link" href="../projects.html">Projects</a>
+          <a class="nav-link" href="../notes.html">Notes</a>
+          <a class="nav-link" href="../experiments.html" aria-current="page">Experiments</a>
+          <a class="nav-link" href="../contact.html">Contact</a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-open="false">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../notes.html">Notes</a>
+        <a href="../experiments.html" aria-current="page">Experiments</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <a class="text-link back-link" href="../experiments.html"><span aria-hidden="true">←</span> All experiments</a>
+          <div class="page-label mono">Experiment / 01</div>
+          <h1 class="page-title">Understanding Wi-Fi Deauthentication and WPA2 Security</h1>
+          <p class="page-lead">A controlled look at how a wireless client can be interrupted, what that does and does not reveal about WPA2, and why the boundary of a lab matters as much as the technology inside it.</p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container">
+          <dl class="detail-meta">
+            <div><dt class="mono">Category</dt><dd>Wireless Security</dd></div>
+            <div><dt class="mono">Platform</dt><dd>Kali Linux</dd></div>
+            <div><dt class="mono">Tools</dt><dd>Aircrack-ng, Hashcat and hcxtools</dd></div>
+            <div><dt class="mono">Status</dt><dd><span class="status status--complete">Completed lab documentation</span></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container detail-grid">
+          <article class="prose">
+            <h2>Question</h2>
+            <p>How does deauthentication behave at the protocol level, and what does a controlled WPA2 study teach about the difference between interrupting a connection and learning anything about its keys?</p>
+            <p>The goal was educational: understand the mechanics, observe the behaviour in a safe environment and document the lesson without turning the lab into a public playbook.</p>
+
+            <h2>Lab boundary</h2>
+            <p>The work was limited to an authorised, isolated wireless setup with hardware owned for the test and a dedicated client. No external or production network was involved. The boundary was defined before testing, and the activity stayed inside it.</p>
+            <p>This constraint shaped the experiment. It kept the focus on protocol behaviour and documentation, not disruption, discovery or access to anything outside the lab.</p>
+
+            <h2>Method</h2>
+            <ol class="stage-list">
+              <li>
+                <h3>Define the scope</h3>
+                <p>The lab, the roles of the devices and the expected learning outcome were fixed first. Anything outside that boundary was excluded.</p>
+              </li>
+              <li>
+                <h3>Observe normal behaviour</h3>
+                <p>The ordinary association and reconnection process was observed at a high level to establish a baseline before any controlled change.</p>
+              </li>
+              <li>
+                <h3>Introduce a controlled interruption</h3>
+                <p>A lab-only deauthentication event was used to see how the client responded and how quickly normal behaviour resumed when the event stopped.</p>
+              </li>
+              <li>
+                <h3>Study the WPA2 handshake concept</h3>
+                <p>The exchange was examined conceptually to understand where authentication material matters and why observation alone does not equal access.</p>
+              </li>
+              <li>
+                <h3>Document and close the lab</h3>
+                <p>Notes were reduced to general findings, temporary material was discarded, and the public case study was written without operational detail.</p>
+              </li>
+            </ol>
+
+            <h2>Observations</h2>
+            <div class="observation-grid">
+              <div class="observation-card">
+                <span class="mono">01 / Deauthentication</span>
+                <p>Deauthentication is a management-plane behaviour. In the lab it interrupted connectivity; it did not, by itself, reveal credentials or session keys.</p>
+              </div>
+              <div class="observation-card">
+                <span class="mono">02 / WPA2</span>
+                <p>WPA2 security depends on the handshake, key management and passphrase strength. Observation, interruption and offline recovery are separate problems.</p>
+              </div>
+              <div class="observation-card">
+                <span class="mono">03 / Environment</span>
+                <p>An isolated setup makes the lesson legible. It separates what the protocol allows from what would be appropriate, lawful or useful on a real network.</p>
+              </div>
+              <div class="observation-card">
+                <span class="mono">04 / Discipline</span>
+                <p>Clear scope, stop conditions and clean documentation were as important as the tools. The most useful output was a careful explanation, not a dramatic result.</p>
+              </div>
+            </div>
+
+            <h2>What stayed private</h2>
+            <p>Network identifiers, hardware addresses, traffic logs, reusable command sequences, passphrase material and operational artefacts were kept out of the public record. Tool names remain because they explain the environment; step-by-step instructions do not.</p>
+
+            <h2>Outcome</h2>
+            <p>The experiment produced a documented understanding of deauthentication behaviour, WPA2 handshake concepts and the ethical boundary that makes the exercise defensible. It is not a claim of real-world compromise, and no performance or success statistics are implied.</p>
+
+            <div class="detail-note case-note">
+              <span class="mono">Reading note</span>
+              <p>This case study is written for learning and responsible documentation. It records what was understood, not a template to repeat against networks you do not own or administer.</p>
+            </div>
+
+            <h2>Next questions</h2>
+            <ul>
+              <li>How protected management frames change the deauthentication picture.</li>
+              <li>How WPA3 changes the handshake and recovery discussion.</li>
+              <li>How to present a lab finding with enough evidence and no unnecessary exposure.</li>
+            </ul>
+
+            <p><a class="text-link" href="../experiments.html"><span aria-hidden="true">←</span> Back to experiments</a></p>
+          </article>
+
+          <aside>
+            <div class="detail-note">
+              <span class="mono">Privacy boundary</span>
+              <p>Public detail ends at concepts, tool categories and observations. Identifiers, captures and command sequences are excluded.</p>
+            </div>
+            <div class="detail-note">
+              <span class="mono">Ethics</span>
+              <p>Authorised isolated lab only. No external networks, no unsanctioned disruption, no real-world claim.</p>
+            </div>
+            <div class="detail-note">
+              <span class="mono">Record status</span>
+              <p>Documentation complete. No date or result statistic is asserted.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">CK16</div>
+            <p class="footer-description">A personal space for science, technology, ideas and exploration.</p>
+          </div>
+          <div>
+            <div class="footer-heading mono">Navigate</div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+              <a href="../index.html">Home</a>
+              <a href="../about.html">About</a>
+              <a href="../projects.html">Projects</a>
+              <a href="../notes.html">Notes</a>
+              <a href="../experiments.html">Experiments</a>
+              <a href="../contact.html">Contact</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-heading mono">Location</div>
+            <p class="footer-location">Chipata, Zambia.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-current-year>2026</span> CK16. All rights reserved.</span>
+          <span>Personal Digital Headquarters</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
