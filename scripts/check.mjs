@@ -295,6 +295,9 @@ if ((index.match(/class="area area--/g) || []).length !== 5) {
 
 const about = readFileSync(join(root, 'about.html'), 'utf8');
 const aboutQuote = "I'm not everyone's idea of an interesting person. One minute I'm researching software, the next I'm analysing stocks, into martial arts or getting way too invested in PUBG. My brain rarely stays on one subject for long. Small talk and I have an interesting relationship.";
+const challengeIntro = 'One workout. Multiple sets. A target of 500 push-ups. Log each set and watch the total climb.';
+if (!about.includes(challengeIntro)) failures.push('about.html: missing daily challenge introduction');
+if (/500 push-ups in one continuous workout/.test(about)) failures.push('about.html: old daily challenge wording still present');
 if (!about.includes(aboutQuote)) failures.push('about.html: missing personal bio passage');
 if (!/more than ten years of martial arts training/.test(about)) failures.push('about.html: missing martial arts training history');
 if (!/Shotokan karate/.test(about) || !/boxing/.test(about)) failures.push('about.html: missing martial arts background');
