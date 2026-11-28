@@ -554,6 +554,23 @@ dd {
   margin-top: 3rem;
 }
 
+.publication-note {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.publication-label {
+  margin-bottom: 0.5rem;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.publication-note p + p {
+  margin-top: 0.25rem;
+}
+
 .about-section {
   padding-bottom: var(--section-space);
   background: var(--bg-secondary);
@@ -1922,6 +1939,34 @@ dd {
     display: none;
   }
 
+  .brand,
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .skip-link,
+  .text-link,
+  .project-link,
+  .project-name a,
+  .contact-link,
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .button--compact,
+  .challenge-set-input,
+  .challenge-remove {
+    min-height: 44px;
+  }
+
+  .challenge-remove {
+    width: 44px;
+  }
+
   .hero-grid,
   .section-head,
   .exploring-grid,
@@ -1974,6 +2019,8 @@ dd {
 
   .menu-toggle {
     display: block;
+    width: 44px;
+    height: 44px;
   }
 
   .mobile-nav {

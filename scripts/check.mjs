@@ -139,6 +139,34 @@ for (const [pattern, label] of [
   if (!pattern.test(projects)) failures.push(`projects.html: missing ${label}`);
 }
 
+const ck16Detail = readFileSync(join(root, 'projects/ck16-personal-website.html'), 'utf8');
+if (!/<dt class="mono">Status<\/dt><dd><span class="status status--published">Published<\/span><\/dd>/.test(ck16Detail)) {
+  failures.push('projects/ck16-personal-website.html: CK16 status must be Published');
+}
+if (/status--active">In development/.test(ck16Detail)) {
+  failures.push('projects/ck16-personal-website.html: old CK16 status still present');
+}
+const publicationLines = [
+  'CK16 · LIVE ON THE INTERNET',
+  "The website is live. I checked. You're welcome.",
+  "Unless you're reading this from a very convincing screenshot."
+];
+for (const line of publicationLines) {
+  if (!ck16Detail.includes(line)) failures.push(`projects/ck16-personal-website.html: missing publication note "${line}"`);
+}
+const publicationPages = htmlFiles.filter((file) => readFileSync(file, 'utf8').includes(publicationLines[0]));
+if (publicationPages.length !== 1 || relative(root, publicationPages[0]) !== 'projects/ck16-personal-website.html') {
+  failures.push('publication note must appear once, in projects/ck16-personal-website.html');
+}
+for (const [pattern, label] of [
+  [/<h2 class="project-name">CLANCY OS<\/h2>[\s\S]*?<span class="status status--active">In development<\/span>/, 'CLANCY OS status'],
+  [/<h2 class="project-name">Hospital Information System<\/h2>[\s\S]*?<span class="status status--near">Near completion<\/span>/, 'Hospital Information System status'],
+  [/Twane's Atelier Website[\s\S]*?<span class="status status--published">Published<\/span>/, "Twane's Atelier status"],
+  [/<h2 class="project-name">CK16 Personal Website<\/h2>[\s\S]*?<span class="status status--published">Published<\/span>/, 'CK16 status'],
+]) {
+  if (!pattern.test(projects)) failures.push(`projects.html: incorrect ${label}`);
+}
+
 const experiments = readFileSync(join(root, 'experiments.html'), 'utf8');
 const experimentPath = join(root, 'experiments/understanding-wifi-deauthentication-and-wpa2-security.html');
 const caseStudy = readFileSync(experimentPath, 'utf8');
@@ -220,6 +248,13 @@ for (const file of htmlFiles) {
 }
 
 const index = readFileSync(join(root, 'index.html'), 'utf8');
+const ck16HomeCard = index.match(/<a class="project-row" href="projects\/ck16-personal-website\.html">[\s\S]*?<\/a>/)?.[0] || '';
+if (!/<span>Personal platform<\/span><span>Published<\/span>/.test(ck16HomeCard)) {
+  failures.push('index.html: CK16 status must be Published');
+}
+if (/In development/.test(ck16HomeCard)) {
+  failures.push('index.html: old CK16 status still present');
+}
 for (const [pattern, label] of [
   [/class="button button--primary"/, 'primary button'],
   [/class="button button--secondary"/, 'secondary button'],
