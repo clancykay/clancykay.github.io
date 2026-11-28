@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Thought Archive — CK16</title>
+    <meta name="description" content="A personal digital collection of quotations, philosophical observations, sayings, unusual ideas and fragments collected over several years.">
+    <meta name="theme-color" content="#0B0B0C">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Thought Archive — CK16">
+    <meta property="og:description" content="A personal digital collection of quotations, philosophical observations, sayings, unusual ideas and fragments collected over several years.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/thought-archive.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="CK16 home">CK16</a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="about.html">About</a>
+          <a class="nav-link" href="projects.html">Projects</a>
+          <a class="nav-link" href="notes.html">Notes</a>
+          <a class="nav-link" href="thought-archive.html" aria-current="page">Thought Archive</a>
+          <a class="nav-link" href="experiments.html">Experiments</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-open="false">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="notes.html">Notes</a>
+        <a href="thought-archive.html" aria-current="page">Thought Archive</a>
+        <a href="experiments.html">Experiments</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero archive-hero">
+        <div class="container">
+          <div class="page-label mono">Archive / Personal collection</div>
+          <h1 class="page-title">The Thought Archive</h1>
+          <p class="page-lead">A collection of observations, quotations, philosophical fragments and thoughts collected over the years. Some make sense. Some probably shouldn't.</p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top archive-controls-section">
+        <div class="container">
+          <div class="archive-toolbar">
+            <div class="archive-stats">
+              <span class="mono archive-stat-label">Entries</span>
+              <span class="archive-count" data-archive-count>0</span>
+              <span class="archive-count-note mono" data-archive-visible-count></span>
+            </div>
+            <div class="archive-toolbar-actions">
+              <label class="archive-search-label" for="archive-search">
+                <span class="mono">Search</span>
+                <input class="archive-search" id="archive-search" type="search" name="search" placeholder="Text, attribution or tag" autocomplete="off" data-archive-search>
+              </label>
+              <button class="button button--secondary button--compact archive-random" type="button" data-archive-random>Open a random thought</button>
+            </div>
+          </div>
+
+          <nav class="archive-nav" aria-label="Archive categories" data-archive-nav>
+            <button class="archive-filter is-active" type="button" data-filter="all" aria-pressed="true">All Thoughts</button>
+            <button class="archive-filter" type="button" data-filter="Philosophy" aria-pressed="false">Philosophy</button>
+            <button class="archive-filter" type="button" data-filter="Human Nature" aria-pressed="false">Human Nature</button>
+            <button class="archive-filter" type="button" data-filter="Power &amp; Strategy" aria-pressed="false">Power &amp; Strategy</button>
+            <button class="archive-filter" type="button" data-filter="Dark Thoughts" aria-pressed="false">Dark Thoughts</button>
+            <button class="archive-filter" type="button" data-filter="Observations" aria-pressed="false">Observations</button>
+            <button class="archive-filter" type="button" data-filter="Fragments" aria-pressed="false">Fragments</button>
+          </nav>
+
+          <div class="archive-active-bar">
+            <p class="archive-active-status mono" data-archive-status aria-live="polite">Showing all thoughts.</p>
+            <button class="text-link archive-clear" type="button" data-archive-clear hidden>Clear filters <span aria-hidden="true">×</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="featured-thought-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-label mono">Featured</div>
+              <h2 class="section-title" id="featured-thought-title">A Thought to Sit With</h2>
+            </div>
+            <p class="section-intro">A selected entry from the collection. The random button can surface any thought in the archive.</p>
+          </div>
+          <article class="archive-feature" data-archive-feature>
+            <p class="archive-feature-kicker mono" data-feature-kicker>Featured thought</p>
+            <blockquote class="archive-feature-quote" data-feature-text></blockquote>
+            <div class="archive-feature-meta">
+              <span class="mono" data-feature-attribution></span>
+              <span class="mono" data-feature-category></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="archive-list-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-label mono">Collection</div>
+              <h2 class="section-title" id="archive-list-title">Archive Entries</h2>
+            </div>
+            <p class="section-intro">Browse the full collection, or narrow it by category, text, attribution and tags.</p>
+          </div>
+          <div class="archive-list" data-archive-list aria-live="polite"></div>
+          <p class="archive-empty" data-archive-empty hidden>No thoughts match the current search and filter.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">CK16</div>
+            <p class="footer-description">A personal space for science, technology, ideas and exploration.</p>
+          </div>
+          <div>
+            <div class="footer-heading mono">Navigate</div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+              <a href="index.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="projects.html">Projects</a>
+              <a href="notes.html">Notes</a>
+              <a href="thought-archive.html">Thought Archive</a>
+              <a href="experiments.html">Experiments</a>
+              <a href="contact.html">Contact</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-heading mono">Location</div>
+            <p class="footer-location">Chipata, Zambia.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-current-year>2026</span> CK16. All rights reserved.</span>
+          <span>Personal Digital Headquarters</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

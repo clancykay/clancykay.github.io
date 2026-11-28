@@ -241,3 +241,178 @@ if (challengeRoot) {
 
   render();
 }
+
+const archiveRoot = document.querySelector('[data-archive-list]');
+
+if (archiveRoot) {
+  const entries = Array.isArray(window.THOUGHT_ARCHIVE_ENTRIES) ? window.THOUGHT_ARCHIVE_ENTRIES : [];
+  const searchInput = document.querySelector('[data-archive-search]');
+  const nav = document.querySelector('[data-archive-nav]');
+  const filterButtons = nav ? Array.from(nav.querySelectorAll('[data-filter]')) : [];
+  const clearButton = document.querySelector('[data-archive-clear]');
+  const status = document.querySelector('[data-archive-status]');
+  const count = document.querySelector('[data-archive-count]');
+  const visibleCount = document.querySelector('[data-archive-visible-count]');
+  const randomButton = document.querySelector('[data-archive-random]');
+  const empty = document.querySelector('[data-archive-empty]');
+  const feature = document.querySelector('[data-archive-feature]');
+  const featureKicker = document.querySelector('[data-feature-kicker]');
+  const featureText = document.querySelector('[data-feature-text]');
+  const featureAttribution = document.querySelector('[data-feature-attribution]');
+  const featureCategory = document.querySelector('[data-feature-category]');
+
+  const state = { query: '', category: 'all', featuredId: null };
+
+  function normalize(value) {
+    return String(value || '').toLowerCase().trim();
+  }
+
+  function matches(entry) {
+    const q = normalize(state.query);
+    const categoryMatch = state.category === 'all' || entry.category === state.category;
+    if (!categoryMatch) return false;
+    if (!q) return true;
+    const haystack = [
+      entry.text,
+      entry.attribution,
+      entry.category,
+      ...(Array.isArray(entry.tags) ? entry.tags : [])
+    ].join(' ').toLowerCase();
+    return haystack.includes(q);
+  }
+
+  function filteredEntries() {
+    return entries.filter(matches);
+  }
+
+  function setFeatured(entry, kicker) {
+    if (!entry || !feature) return;
+    state.featuredId = entry.id;
+    featureKicker.textContent = kicker;
+    featureText.textContent = entry.text;
+    featureAttribution.textContent = entry.attribution ? `Attribution: ${entry.attribution}` : 'Attribution: Unknown';
+    featureCategory.textContent = `Category: ${entry.category}`;
+    feature.hidden = false;
+  }
+
+  function pickRandom() {
+    const pool = filteredEntries().length ? filteredEntries() : entries;
+    if (!pool.length) return;
+    let candidates = pool.filter((entry) => entry.id !== state.featuredId);
+    if (!candidates.length) candidates = pool;
+    const entry = candidates[Math.floor(Math.random() * candidates.length)];
+    setFeatured(entry, 'Random thought');
+    feature.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  function renderList() {
+    const items = filteredEntries();
+    archiveRoot.replaceChildren();
+    count.textContent = String(entries.length);
+    visibleCount.textContent = items.length === entries.length ? '' : `Showing ${items.length}`;
+
+    const active = state.category !== 'all' || normalize(state.query);
+    clearButton.hidden = !active;
+    if (!active) {
+      status.textContent = 'Showing all thoughts.';
+    } else {
+      const parts = [];
+      if (state.category !== 'all') parts.push(state.category);
+      if (normalize(state.query)) parts.push(`search: "${state.query.trim()}"`);
+      status.textContent = `Showing ${items.length} of ${entries.length} thoughts for ${parts.join(' / ')}.`;
+    }
+
+    empty.hidden = items.length !== 0;
+    if (!items.length) return;
+
+    items.forEach((entry) => {
+      const article = document.createElement('article');
+      article.className = 'archive-entry';
+      article.id = `entry-${entry.id}`;
+
+      const meta = document.createElement('div');
+      meta.className = 'archive-entry-meta';
+
+      const id = document.createElement('span');
+      id.className = 'mono';
+      id.textContent = entry.id.toUpperCase();
+
+      const cat = document.createElement('span');
+      cat.className = 'mono archive-entry-category';
+      cat.textContent = entry.category;
+
+      meta.append(id, cat);
+
+      const quote = document.createElement('blockquote');
+      quote.className = 'archive-entry-text';
+      quote.textContent = entry.text;
+
+      const footer = document.createElement('div');
+      footer.className = 'archive-entry-footer';
+
+      const attr = document.createElement('p');
+      attr.className = 'archive-entry-attribution';
+      attr.textContent = entry.attribution ? `— ${entry.attribution}` : '— Unknown';
+
+      footer.appendChild(attr);
+
+      if (Array.isArray(entry.tags) && entry.tags.length) {
+        const tags = document.createElement('ul');
+        tags.className = 'archive-tags';
+        entry.tags.forEach((tag) => {
+          const li = document.createElement('li');
+          li.textContent = tag;
+          tags.appendChild(li);
+        });
+        footer.appendChild(tags);
+      }
+
+      if (entry.dateAdded) {
+        const date = document.createElement('p');
+        date.className = 'archive-entry-date mono';
+        date.textContent = `Added: ${entry.dateAdded}`;
+        footer.appendChild(date);
+      }
+
+      article.append(meta, quote, footer);
+      archiveRoot.appendChild(article);
+    });
+  }
+
+  function syncFilters() {
+    filterButtons.forEach((button) => {
+      const active = button.dataset.filter === state.category;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      state.category = button.dataset.filter || 'all';
+      syncFilters();
+      renderList();
+    });
+  });
+
+  searchInput.addEventListener('input', () => {
+    state.query = searchInput.value;
+    renderList();
+  });
+
+  clearButton.addEventListener('click', () => {
+    state.query = '';
+    state.category = 'all';
+    searchInput.value = '';
+    syncFilters();
+    renderList();
+    searchInput.focus();
+  });
+
+  randomButton.addEventListener('click', pickRandom);
+
+  const defaultFeatured = entries.find((entry) => entry.featured) || entries[0];
+  setFeatured(defaultFeatured, 'Featured thought');
+  syncFilters();
+  renderList();
+}

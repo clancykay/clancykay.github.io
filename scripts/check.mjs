@@ -81,7 +81,7 @@ for (const file of htmlFiles) {
 
   const primaryNav = html.match(/<nav class="primary-nav"[\s\S]*?<\/nav>/)?.[0] || '';
   const footerNav = html.match(/<nav class="footer-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-  for (const label of ['Home', 'About', 'Projects', 'Notes', 'Experiments', 'Contact']) {
+  for (const label of ['Home', 'About', 'Projects', 'Notes', 'Thought Archive', 'Experiments', 'Contact']) {
     if (!primaryNav.includes(`>${label}</a>`)) failures.push(`${name}: primary navigation missing ${label}`);
     if (!footerNav.includes(`>${label}</a>`)) failures.push(`${name}: footer navigation missing ${label}`);
   }
@@ -276,7 +276,7 @@ for (const [needle, label] of [
   ['Clancy Katongo', 'primary hero name'],
   ['class="gold-text"', 'gold name punctuation'],
   ['Curious by nature. Always exploring.', 'hero tagline'],
-  ['Science, technology, martial arts, markets, gaming and everything interesting in between.', 'hero description'],
+  ['Science, technology, martial arts, markets, PUBG and everything interesting in between.', 'hero description'],
 ]) {
   if (!heroHtml.includes(needle)) failures.push(`index.html hero: missing ${label}`);
 }
@@ -329,7 +329,7 @@ if ((index.match(/class="area area--/g) || []).length !== 5) {
 }
 
 const about = readFileSync(join(root, 'about.html'), 'utf8');
-const aboutQuote = "I'm not everyone's idea of an interesting person. One minute I'm researching software, the next I'm analysing stocks, into martial arts or getting way too invested in PUBG. My brain rarely stays on one subject for long. Small talk and I have an interesting relationship.";
+const aboutQuote = "I'm among the most boring people you will meet. One minute I'm researching software, the next I'm analysing stocks, into martial arts or getting way too invested in PUBG. but sometimes i want to work on something all day. Small talk and I have an interesting relationship.";
 const challengeIntro = 'One workout. Multiple sets. A target of 500 push-ups. Log each set and watch the total climb.';
 if (!about.includes(challengeIntro)) failures.push('about.html: missing daily challenge introduction');
 if (/500 push-ups in one continuous workout/.test(about)) failures.push('about.html: old daily challenge wording still present');
